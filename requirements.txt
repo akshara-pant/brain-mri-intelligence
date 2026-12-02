@@ -1,0 +1,29 @@
+﻿# Core
+numpy
+pandas
+Pillow
+opencv-python
+scikit-learn
+scipy
+matplotlib
+seaborn
+tqdm
+PyYAML
+pydantic
+
+# Deep learning
+torch
+torchvision
+timm
+segmentation-models-pytorch
+albumentations
+torchmetrics
+grad-cam
+
+# Web application
+fastapi
+uvicorn[standard]
+python-multipart
+
+# PDF reports
+reportlab

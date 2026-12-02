@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroScan AI - Brain MRI Intelligence</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3a5f'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#fff"/></svg>
+      <div><div class="brand-name">NeuroScan AI - Brain MRI Intelligence</div><div class="brand-sub">AI-generated research report</div></div>
+    </div>
+    <div class="top-right">
+      <span class="pill" id="pill-models" title="Status of the image models">Loading models…</span>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark theme" title="Light / dark">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.5 0-.9-.1-1.3A5.5 5.5 0 0 1 13.3 3.1 9.3 9.3 0 0 0 12 3z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Progress">
+  <ol>
+    <li data-step="upload"><span class="dot">1</span><span class="lbl">Upload scan</span></li>
+    <li data-step="details"><span class="dot">2</span><span class="lbl">Patient details</span></li>
+    <li data-step="work"><span class="dot">3</span><span class="lbl">Analysis</span></li>
+    <li data-step="result"><span class="dot">4</span><span class="lbl">Report</span></li>
+  </ol>
+</nav>
+
+<main id="main" tabindex="-1">
+
+  <section id="s-upload" class="stage" aria-labelledby="h-upload">
+    <h1 id="h-upload" class="stage-title" tabindex="-1">Upload a Brain MRI Scan</h1>
+    <p class="lead">One MRI slice as an image file (JPG, PNG, BMP or TIFF, up to 15 MB). T1-weighted with contrast works best.</p>
+    <label class="drop" id="drop" for="file">
+      <input id="file" type="file" accept="image/*" class="sr">
+      <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M24 32V10m0 0-8 8m8-8 8 8M8 30v6a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3v-6"/></svg>
+      <span class="drop-main">Drop the scan here, or <u>browse</u></span>
+      <span class="drop-sub">Processed on this computer. Nothing is uploaded to the internet.</span>
+    </label>
+    <p class="notice err" id="upload-err" role="alert" hidden></p>
+  </section>
+
+  <section id="s-details" class="stage" aria-labelledby="h-details" hidden>
+    <h1 id="h-details" class="stage-title" tabindex="-1">Patient details</h1>
+    <p class="lead">These appear on the report. All fields are required. The patient ID is generated automatically.</p>
+    <div class="details-grid">
+      <figure class="preview">
+        <img id="preview" alt="Preview of the uploaded scan">
+        <figcaption><span id="file-name"></span> <button type="button" class="link" id="change-file">Change image</button></figcaption>
+      </figure>
+      <form id="form" novalidate>
+        <div class="field"><label for="f-name">Patient name</label><input id="f-name" name="name" type="text" autocomplete="off" maxlength="80" required></div>
+        <div class="row2">
+          <div class="field"><label for="f-age">Age (years)</label><input id="f-age" name="age" type="number" inputmode="numeric" min="0" max="120" required></div>
+          <div class="field"><label for="f-gender">Gender</label>
+            <select id="f-gender" name="gender" required><option value="">Select…</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+        </div>
+        <div class="field"><label for="f-id">Patient ID</label><input id="f-id" type="text" value="Generated automatically" disabled></div>
+        <label class="check"><input type="checkbox" id="f-consent" name="consent" required>
+          <span>I understand this is an AI-generated research analysis. It is not a diagnosis, and a qualified doctor must review the results.</span></label>
+        <ul class="notice err" id="form-err" role="alert" hidden></ul>
+        <div class="actions"><button class="btn primary" type="submit">Analyse scan</button><button class="btn" type="button" id="back-upload">Back</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="s-work" class="stage" aria-labelledby="h-work" hidden>
+    <h1 id="h-work" class="stage-title" tabindex="-1">Analysing the scan</h1>
+    <p class="lead">This usually takes a few seconds. The image analysis runs first, then the report is prepared.</p>
+    <ol class="progress" id="progress">
+      <li data-s="analysing"><span class="tick"></span><div><b>Checking the image and running the models</b><small>Classification, heatmap and tumour localisation</small></div></li>
+      <li data-s="writing"><span class="tick"></span><div><b>Writing the report</b><small id="write-note">Findings, impression and conclusion</small></div></li>
+      <li data-s="done"><span class="tick"></span><div><b>Preparing the PDF</b><small>Same layout for every result</small></div></li>
+    </ol>
+    <p class="muted" id="elapsed" aria-hidden="true"></p>
+    <div class="notice err" id="work-err" role="alert" hidden>
+      <p id="work-err-text"></p><button class="btn" type="button" id="work-retry">Upload another scan</button>
+    </div>
+  </section>
+
+  <section id="s-result" class="stage wide" aria-labelledby="h-result" hidden>
+    <h1 id="h-result" class="sr" tabindex="-1">Report</h1>
+    <div id="result"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Runs entirely on this computer. The scan and details are kept in memory only while the case is open and are cleared with <b>New scan</b>. Only a random patient ID number is logged, to avoid repeats.</p>
+  <p>AI-generated research output. Not a diagnosis and not a medical device. Results must be reviewed by a qualified doctor.</p>
+</footer>
+
+<div class="live sr" id="live" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

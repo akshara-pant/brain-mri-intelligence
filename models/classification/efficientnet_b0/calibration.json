@@ -1,0 +1,62 @@
+{
+  "model": "efficientnet_b0",
+  "created": "2026-11-07 19:27:00",
+  "fitted_on": "validation split only",
+  "classes": [
+    "glioma",
+    "meningioma",
+    "no_tumor",
+    "pituitary"
+  ],
+  "temperature": 0.4492288538910287,
+  "temperature_cv": [
+    0.4619441086876977,
+    0.4295921061198836,
+    0.4742631284354107,
+    0.4749738124440552,
+    0.38055471082151165
+  ],
+  "threshold_general": 0.84,
+  "threshold_notumor": 0.9,
+  "rule": {
+    "general": "smallest threshold with answered accuracy >= target and coverage >= minimum",
+    "target_accuracy": 0.995,
+    "min_coverage": 0.95,
+    "notumor": "max(threshold_general, policy floor 0.9)"
+  },
+  "validation_before": {
+    "accuracy": 0.9949579831932773,
+    "macro_f1": 0.9954046905155776,
+    "nll": 0.09735781386378295,
+    "ece": 0.0789215954776221,
+    "brier": 0.02154443792926612
+  },
+  "validation_after_in_sample": {
+    "accuracy": 0.9949579831932773,
+    "macro_f1": 0.9954046905155776,
+    "nll": 0.026150854428576526,
+    "ece": 0.00600870487530547,
+    "brier": 0.011883956168058433
+  },
+  "validation_after_out_of_fold": {
+    "accuracy": 0.9949579831932773,
+    "macro_f1": 0.9954046905155776,
+    "nll": 0.028284424638659687,
+    "ece": 0.007485088582393753,
+    "brier": 0.012045019703348992
+  },
+  "validation_final_rule": {
+    "answered": 584,
+    "total": 595,
+    "inconclusive": 11,
+    "answered_accuracy": 0.9965753424657534,
+    "wrong_answers": 2,
+    "tumors_called_clear": 0,
+    "tumors": 475
+  },
+  "notes": [
+    "Fitted and scored on the same 595 validation images, so in-sample numbers are optimistic; see the out-of-fold row.",
+    "The no-tumor floor is a policy choice: validation has no tumor called 'no tumor', so it cannot tune a stricter value.",
+    "Image-level split without patient IDs; research prototype, not for clinical use."
+  ]
+}

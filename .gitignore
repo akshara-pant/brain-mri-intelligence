@@ -1,0 +1,51 @@
+@'
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local data and generated outputs
+data/
+outputs/
+
+# Model checkpoints: keep only the two inference checkpoints
+models/*
+!models/inference_config.json
+!models/classification/
+!models/segmentation/
+
+models/classification/*
+!models/classification/efficientnet_b0/
+models/classification/efficientnet_b0/*
+!models/classification/efficientnet_b0/best.pt
+!models/classification/efficientnet_b0/calibration.json
+
+models/segmentation/*
+!models/segmentation/unetpp_resnet18/
+models/segmentation/unetpp_resnet18/*
+!models/segmentation/unetpp_resnet18/best.pt
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+'@ | Set-Content .gitignore -Encoding utf8

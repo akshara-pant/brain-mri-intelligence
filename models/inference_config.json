@@ -1,0 +1,55 @@
+{
+  "created": "2026-11-09 16:04:54",
+  "derived_from": "validation split only",
+  "segmentation": {
+    "model": "UNet++ (resnet18 encoder)",
+    "image_size": 240,
+    "probability_threshold": 0.45,
+    "min_area_fraction": 0.0005,
+    "certainty_metric": "mean probability inside the predicted mask",
+    "show_threshold": 0.94,
+    "high_threshold": 0.9790787994861603,
+    "rule": "smallest threshold whose shown outlines reach the target mean Dice at the minimum coverage",
+    "target_mean_dice": 0.9,
+    "min_coverage": 0.85,
+    "validation_bands": {
+      "high": {
+        "images": 208,
+        "mean_dice": 0.9500284152778173,
+        "median_dice": 0.9606573091311144,
+        "share_dice_below_0.5": 0.004807692307692308
+      },
+      "moderate": {
+        "images": 208,
+        "mean_dice": 0.8570460759850609,
+        "median_dice": 0.8975862136337025,
+        "share_dice_below_0.5": 0.02403846153846154
+      },
+      "withheld": {
+        "images": 50,
+        "mean_dice": 0.5789396105195468,
+        "median_dice": 0.6767839555913691,
+        "share_dice_below_0.5": 0.24
+      }
+    },
+    "spearman_certainty_vs_dice": 0.8073756871419262,
+    "parity": {
+      "mean_dice_this_pipeline": 0.8687091731945409,
+      "reference": 0.8687,
+      "images": 466
+    }
+  },
+  "no_tumor_behaviour": {
+    "images": 120,
+    "with_any_predicted_pixel": 83
+  },
+  "agreement_rule": {
+    "adopted": false,
+    "reason": "analysis only; too few classifier errors on validation to judge it"
+  },
+  "notes": [
+    "Derived on the validation split; image-level split without patient IDs, so optimistic.",
+    "Certainty is an empirical indicator calibrated against Dice on validation, not a guarantee for a new image.",
+    "The segmenter was trained only on tumor scans; outlines are shown only after the classifier has answered 'tumor'."
+  ]
+}
